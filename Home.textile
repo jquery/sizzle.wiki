@@ -15,3 +15,23 @@ Takes in a set of DOMElements, filters them against the specified selector, and 
 <b>Note:</b> Sizzle.find and Sizzle.filter are primarily internally-used methods. Most functionality should be used through Sizzle and Sizzle.matches.
 
 h1. Extension API
+
+h3. @Sizzle.selectors.match = { NAME: RegExp }@
+
+A collection of regular expressions to be used for finding or filtering elements. The name of each of the regular expressions should correspond to the names specified in the @Sizzle.selectors.find@ and @Sizzle.selectors.filter@ objects.
+
+h2. Finding
+
+In order to add a new find function you'll need to add a regular expression to 'match', a function to 'find', and an order hook to 'order'.
+
+h3. @Sizzle.selectors.find = { NAME: function( match, context, isXML ) }@
+
+A method for finding some elements on a page. The specified function will only be called, at most, once per selector. 'match' is the array of results returned from matching your specified regrular expression against the selector, 'context' is the DOMElement or DOMDocument from which selection will occur, and 'isXML' is a boolean value letting you know if you're currently operating within an XML document.
+
+h3. @Sizzle.selectors.order = [ 'NAME', 'NAME2', ... ]@
+
+Specifies the order in which 'find' functions should be tried. For example, the typical default specifies 'ID' as going first (since this is both the fastest method and is most likely to trim to results down to their smallest amount (either 0 or 1 elements).
+
+h2. Filtering
+
+h2. Pseudo-Selectors
