@@ -1,3 +1,8 @@
+This is documentation on the Sizzle Selector Engine. For more information please visit:
+* "Sizzle Project Home Page":http://sizzlejs.com/
+* "Sizzle Source Repository":http://github.com/jeresig/sizzle/
+* "Sizzle Discussion Group":http://groups.google.com/group/sizzlejs
+
 h1. Selectors
 
 Sizzle supports virtually all "CSS 3 Selectors":http://www.w3.org/TR/css3-selectors/ with a few notable pseudo-selector exceptions:
