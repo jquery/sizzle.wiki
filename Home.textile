@@ -1,3 +1,17 @@
-Welcome to the sizzle wiki!
+h1. API
 
-Here is the list of selectors in the test suite: "http://pastie.org/private/jr5bfbbbsf9zf5zs1rykg":http://pastie.org/private/jr5bfbbbsf9zf5zs1rykg.
+h3. @Sizzle( String selector, DOMElement|DOMDocument context )@
+
+The primary method of calling Sizzle - pass in a selector and an optional context (if no context is provided the root 'document' is used). Runs the specified selector and returns an array of matched DOMElements.
+
+h3. @Sizzle( String selector, DOMElement|DOMDocument context, Array results )@
+
+An alternative to the previous method of calling Sizzle - pass in an existing array and the results will be appended on to that array.
+
+h3. @Sizzle.matches( String selector, Array<DOMElement> set )@
+
+Takes in a set of DOMElements, filters them against the specified selector, and returns the results. The selector can be a full selector (e.g. "div > span.foo") and not just a fragment.
+
+<b>Note:</b> Sizzle.find and Sizzle.filter are primarily internally-used methods. Most functionality should be used through Sizzle and Sizzle.matches.
+
+h1. Extension API
