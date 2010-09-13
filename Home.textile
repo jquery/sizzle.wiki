@@ -1,1 +1,3 @@
 Welcome to the sizzle wiki!
+
+[list of current selectors supported please]
