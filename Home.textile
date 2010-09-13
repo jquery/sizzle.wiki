@@ -18,6 +18,16 @@ h2. Internal API
 
 <b>Note:</b> Sizzle.find and Sizzle.filter are primarily internally-used methods. Most functionality should be used through Sizzle and Sizzle.matches.
 
+h3. @Sizzle.find( String selector, DOMElement context, Boolean isXML )@
+
+Taking a selector and a context, finds a set of matching elements. 'isXML' is a boolean letting you know if the 'find' is happening against an XML document. The return result from the method is an object that has two properties: 'set' (an array of the DOM elements found) and 'expr' (the remaining portion of the selector).
+
+For example, given the following selector: "div > span#foo" the return result from @Sizzle.find@ might be: @{ set: [], expr: "div > span" }@.
+
+h3. @Sizzle.filter( String selector, Array<DOMElement> set, Boolean inplace, Boolean not )@
+
+Takes in an array of DOMElements and returns a new array of elements, filtered to removed elements that don't match the selector. This is different from @Sizzle.matches@ in that it only works on simple selectors (e.g. it works on 'div.foo' but not on 'div div'). Setting 'inplace' to true will change the results on the incoming 'set' array, setting 'not' to true will invert the results.
+
 h1. Extension API
 
 h3. @Sizzle.selectors.match = { NAME: RegExp }@
