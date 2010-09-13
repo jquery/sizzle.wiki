@@ -66,5 +66,26 @@ Filter an element against the regular expression results (which will be the pre-
 
 h2. Attributes
 
-attrMap, attrHandle
+h3. @Sizzle.selectors.attrMap = { NAME: "OTHERNAME" }@
+
+For non-XML documents - maps DOM attribute names from one to another (e.g. 'for' maps to 'htmlFor').
+
+h3. @Sizzle.selectors.attrHandle = { NAME: function( elem ) }@
+
+Handle an attribute that needs to be tackled in a particular manner (like 'href', which has fun cross-browser issues). The return result should be the actual string value of that attribute.
+
 h2. Pseudo-Selectors
+
+h3. @Sizzle.selectors.filters = { NAME: function( elem, pos, match ) }@
+
+The most common extension to a selector engine: Adding a new pseudo-selector. The return result from this function should be a boolean (true if the element matches the selector, false if not). 'pos' is the position of the selector in full set of elements (and is optional) and 'match' is the returned array from the matching regular expression ('match[3]' will contain the contents of a :foo(bar) style pseudo-selector). Both 'pos' and 'match' are optional.
+
+For example, this is a simple pseudo-selector:
+
+<pre>Sizzle.selectors.filters.hidden = function(elem){
+  return elem.offsetWidth === 0 || elem.offsetHeight === 0;
+};</pre>
+
+h3. @Sizzle.selectors.setFilters = { NAME: function( elem, pos, match, set ) }@
+
+Works very similarly to normal pseudo-selectors but work explicitly with the specified positional pseudo-selectors (like :first, :last, and :eq). 'set' contains an array of all the elements that are being filtered - to be used as a reference, not to be modified.
