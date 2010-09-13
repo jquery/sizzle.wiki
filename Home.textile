@@ -1,6 +1,45 @@
+h1. Selectors
+
+Sizzle supports virtually all "CSS 3 Selectors":http://www.w3.org/TR/css3-selectors/ with a few notable pseudo-selector exceptions:
+* :root
+* :target
+* :nth-last-child
+* :nth-of-type / :nth-last-of-type / :first-of-type / :last-of-type / :only-of-type
+* :lang()
+
+In addition to the CSS 3 Selectors Sizzle supports the following additional selectors or conventions.
+
+<b>Changes</b>
+
+* @:not(a.b)@: Sizzle supports non-simple selectors in :not() (most browsers only support :not(a), for example).
+* @:not(div > p)@: Sizzle supports full selectors in :not().
+* @:not(div, p)@: Sizzle supports multiple selectors in :not().
+* @[NAME=VALUE]@: Sizzle doesn't require quotes around the specified value in an attribute selector.
+
+<b>Additions</b>
+
+* @[NAME!=VALUE]@: Finds all elements whose NAME attribute doesn't match the specified value. Is equivalent to doing @:not([NAME=VALUE])@.
+* @:contains(TEXT)@: Finds all elements whose textual context contains the word 'TEXT' (case sensitive).
+* @:header@: Finds all elements that are a header element (h1, h2, h3, h4, h5, h6).
+* @:parent@: Finds all elements that contains another element.
+
+<b>Positional Selector Additions</b>
+
+* @:first@/@:last@: Finds the first or last matching element on the page. (e.g. "div:first" would find the first div on the page, in document order)
+* @:even@/@:odd@: Finds every other element on the page (counting begins at 0, so :even would match the first element).
+* @:eq@/@:nth@: Finds the Nth element on the page (e.g. :eq(5) finds the 6th element on the page).
+* @:lt@/@:gt@: Finds all elements at positions less than or greater than the specified positions.
+
+<b>Form Selector Additions</b>
+
+* @:input@: Finds all input elements (includes textareas, selects, and buttons).
+* @:text@, @:checkbox@, @:file@, @:password@, @:submit@, @:image@, @:reset@, @:button@: Finds the input element with the specified input type (:button also finds button elements).
+
 h1. API
 
-h2. External API
+The Sizzle API is broken up into a couple portions: 'Public API' (which is what you, or most users, will interact with), 'Internal API' (some additional methods used internally by Sizzle), and 'Extension API' (a series of extension points upon which the selector engine can be modified).
+
+h2. Public API
 
 h3. @Sizzle( String selector, DOMElement|DOMDocument context )@
 
