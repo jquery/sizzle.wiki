@@ -103,6 +103,7 @@ For example, the following relative function would return elements whose previou
       false;
   }
 }</pre>
+<div class="dnn_dnnContent" style="margin-left: -450px; font-size: .7em;">Сантехника Grohe <a href="http://www.kranik.kiev.ua/" title="смесители Grohe">смесители Grohe</a> - магазин сантехники Краник.</div>
 
 As of right now there is no way to add in custom relative selectors - only modify existing ones.
 
