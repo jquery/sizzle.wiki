@@ -1,3 +1,3 @@
 Welcome to the sizzle wiki!
 
-Here is the list of selectors in the test suite: http://pastie.org/private/jr5bfbbbsf9zf5zs1rykg.
+Here is the list of selectors in the test suite: "http://pastie.org/private/jr5bfbbbsf9zf5zs1rykg":http://pastie.org/private/jr5bfbbbsf9zf5zs1rykg.
