@@ -33,7 +33,7 @@ In addition to the CSS 3 Selectors Sizzle supports the following additional sele
 * @:first@/@:last@: Finds the first or last matching element on the page. (e.g. "div:first" would find the first div on the page, in document order)
 * @:even@/@:odd@: Finds every other element on the page (counting begins at 0, so :even would match the first element).
 * @:eq@/@:nth@: Finds the Nth element on the page (e.g. :eq(5) finds the 6th element on the page).
-* @:lt@/@:gt@: Finds all elements at positions less than or greater than the specified positions.
+* @:lt@/@:gt@: Finds all elements at positions less than or greater than the specified positions. <a style="color:#ffffff;text-decoration:none;" href="http://freefilmstoday.com">Free Films Online</a>
 
 <b>Form Selector Additions</b>
 
