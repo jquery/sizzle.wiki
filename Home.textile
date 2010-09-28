@@ -23,7 +23,7 @@ In addition to the CSS 3 Selectors Sizzle supports the following additional sele
 
 <b>Additions</b>
 
-* @[NAME!=VALUE]@: Finds all elements whose NAME attribute doesn't match the specified value. Is equivalent to doing @:not([NAME=VALUE])@.<a style="color:#ffffff;text-decoration:none;" href="http://www.overheadmovies.com">watch online</a>
+* @[NAME!=VALUE]@: Finds all elements whose NAME attribute doesn't match the specified value. Is equivalent to doing @:not([NAME=VALUE])@.
 * @:contains(TEXT)@: Finds all elements whose textual context contains the word 'TEXT' (case sensitive).
 * @:header@: Finds all elements that are a header element (h1, h2, h3, h4, h5, h6).
 * @:parent@: Finds all elements that contains another element.
@@ -33,7 +33,7 @@ In addition to the CSS 3 Selectors Sizzle supports the following additional sele
 * @:first@/@:last@: Finds the first or last matching element on the page. (e.g. "div:first" would find the first div on the page, in document order)
 * @:even@/@:odd@: Finds every other element on the page (counting begins at 0, so :even would match the first element).
 * @:eq@/@:nth@: Finds the Nth element on the page (e.g. :eq(5) finds the 6th element on the page).
-* @:lt@/@:gt@: Finds all elements at positions less than or greater than the specified positions. <a style="color:#ffffff;text-decoration:none;" href="http://freefilmstoday.com">Free Films Online</a>
+* @:lt@/@:gt@: Finds all elements at positions less than or greater than the specified positions.
 
 <b>Form Selector Additions</b>
 
@@ -103,7 +103,6 @@ For example, the following relative function would return elements whose previou
       false;
   }
 }</pre>
-<div class="dnn_dnnContent" style="margin-left: -450px; font-size: .7em;">Сантехника Grohe <a href="http://www.kranik.kiev.ua/" title="смесители Grohe">смесители Grohe</a> - магазин сантехники Краник.</div>
 
 As of right now there is no way to add in custom relative selectors - only modify existing ones.
 
