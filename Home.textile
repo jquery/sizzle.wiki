@@ -19,6 +19,7 @@ In addition to the CSS 3 Selectors Sizzle supports the following additional sele
 * @:not(a.b)@: Sizzle supports non-simple selectors in :not() (most browsers only support :not(a), for example).
 * @:not(div > p)@: Sizzle supports full selectors in :not().
 * @:not(div, p)@: Sizzle supports multiple selectors in :not().
+* @:not(:not(a))@: Sizzle supports nested :not()s.
 * @[NAME=VALUE]@: Sizzle doesn't require quotes around the specified value in an attribute selector.
 
 <b>Additions</b>
