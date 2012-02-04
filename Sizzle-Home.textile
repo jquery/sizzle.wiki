@@ -133,7 +133,7 @@ h2. Pseudo-Selectors
 
 h3. @Sizzle.selectors.filters = { NAME: function( elem, pos, match ) }@
 
-The most common extension to a selector engine: Adding a new pseudo-selector. The return result from this function should be a boolean (true if the element matches the selector, false if not). 'pos' is the position of the selector in full set of elements (and is optional) and 'match' is the returned array from the matching regular expression ('match[3]' will contain the contents of a :foo(bar) style pseudo-selector). Both 'pos' and 'match' are optional.
+The most common extension to a selector engine: Adding a new pseudo-selector. The return result from this function should be a boolean (true if the element matches the selector, false if not). 'pos' is the position of the selector in full set of elements (and is optional) and 'match' is the returned array from the matching regular expression ('match[3]' will contain the contents of a :foo(bar) style pseudo-selector). Both 'pos' and 'match' are optional..
 
 For example, this is a simple pseudo-selector:
 
