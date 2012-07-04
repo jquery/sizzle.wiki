@@ -91,7 +91,7 @@ __elements__: An array of DOMElements to filter against the specified selector.
 
 ## Internal API
 
-__Note:__ Most functionality should be used through the above Public API. The internal API consists of Sizzle.compile, which is meant primarily for internal use, but is exposed just in case you have need for it.
+__Note:__ Most functionality should be used through the above Public API. The internal API is meant primarily for internal use, but is exposed just in case you have need for it.
 
 ### `Sizzle.compile( selector, context[, isXML] )`
 
