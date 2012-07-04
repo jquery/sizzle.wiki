@@ -119,7 +119,7 @@ ___isXML___: A Boolean indicating whether or not the current context is xml. The
 
 This contains the regular expressions used to parse a selector into different parts to be used for finding and filtering. The name of each of the regular expressions should correspond to the names specified in the `Sizzle.selectors.find` and `Sizzle.selectors.filter` objects.
 
-### Finding
+## Finding
 
 In order to add a new find function you'll need to add a regular expression to `match`, a function to `find`, and an order hook to `order`.
 
@@ -163,7 +163,7 @@ Sizzle.selectors.filters.hidden = function(elem){
 };
 ```
 
-Additionally, there is another way to add a pseudo-selector (one that must be used if your pseudo expects an argument). With the parser compiling a function of functions, you can receive more information when creating your custom selector. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
+Additionally, there is another way to add a pseudo-selector (one that must be used if your pseudo expects an argument). With the parser compiling a function of functions, you can receive more information when creating your custom selector. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to (notice the sizzleFilter property on the function):
 
 ```js
 var not = function( selector, context, isXml ) {
