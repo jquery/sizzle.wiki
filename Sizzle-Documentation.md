@@ -139,7 +139,7 @@ To add a new filtering statement you'll need to add a regular expression to the 
 
 An optional pre-filter function which allows you to examine the matched array from the corresponding regular expression and return a new matched array (which will be passed and flattened as arguments to the corresponding filter function). This allows you to remove some of the repetitive processing that might need to occur in a filter function.
 
-### `Sizzle.selectors.filter.NAME: function( element, match[1][, match[2], match[3], ...] ) {}`
+#### `Sizzle.selectors.filter.NAME: function( element, match[1][, match[2], match[3], ...] ) {}`
 
 The arguments for a filter method are the element and the captures from the regex corresponding to this filter (indicated above by what is in the match, starting at index 1 since index 0 is popped off before passed to any filter).  The return result should be true or false (corresponding to if the element matches the selector).
 
