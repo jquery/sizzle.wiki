@@ -37,7 +37,7 @@ The word positional here refers to an element's placement in the set after a sel
 
 * `:first`/`:last`: Finds the first or last matching element on the page.
 * `:even`/`:odd`: Finds every other element on the page (counting begins at 0, so `:even` would match the first element).
-* `:eq`/`:nth`: Finds the nth element on the page (e.g. :eq(5) finds the 6th element on the page).
+* `:eq`/`:nth`: Finds the nth element on the page (e.g. `:eq(5)` finds the 6th element on the page).
 * `:lt`/`:gt`: Finds all elements at positions less than or greater than the specified positions.
 
 __Form Selector Additions__
@@ -163,23 +163,30 @@ Sizzle.selectors.filters.hidden = function(elem){
 };
 ```
 
-Additionally, there is another way to add a pseudo-selector (one that must be used if your pseudo expects an argument). With the parser compiling a function of functions, you can receive more information when creating your custom selector. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to (notice the sizzleFilter property on the function):
+#### Breaking change
+
+### `Sizzle.selectors.createPseudo(function)`
+
+This function need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is now much cleaner, but different than previous versions of Sizzle. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
 
 ```js
-var not = function( selector, context, isXml ) {
-        var matcher = Sizzle.compile( selector, context, isXml );
-	return function( elem ) {
-		return !matcher( elem );
-	};
+Sizzle.selectors.pseudos.not = Sizzle.selectors.createPseudo(function( selector, context, isXml ) {
+    var matcher = Sizzle.compile( selector, context, isXml );
+    return function( elem ) {
+        return !matcher( elem );
+    };
 };
-// fn.sizzleFilter is set to true to indicate that not is a function that will
-//   return a function for use by the compiler and should be passed
-//   the pseudo argument, the context,
-//   and whether or not the current context is xml.
-// If this property is not set,
-//   adding pseudos works similar to past versions of Sizzle
-not.sizzleFilter = true;
-Sizzle.selectors.pseudos.not = not;
+```
+
+In jQuery, this would be equivalent to:
+
+```js
+jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isXml ) {
+    var matcher = Sizzle.compile( selector, context, isXml );
+    return function( elem ) {
+        return !matcher( elem );
+    };
+};
 ```
 
 ### `Sizzle.selectors.setFilters.NAME = function( elements, argument, not ) {}`
