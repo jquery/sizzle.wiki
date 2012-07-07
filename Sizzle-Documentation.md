@@ -4,7 +4,7 @@
 
 ***
 
-# Selectors
+# <a name="selectors" class="anchor" href="#selectors"><span class="mini-icon mini-icon-link"></span></a> Selectors
 
 Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few notable exceptions to the CSS 3 selector support (the reasoning for this decision can be [found here](http://ejohn.org/blog/selectors-that-people-actually-use/).
 
@@ -47,11 +47,11 @@ __Form Selector Additions__
 
 ***
 
-# API #
+# <a name="api" class="anchor" href="#api"><span class="mini-icon mini-icon-link"></span></a> API
 
 The Sizzle API is broken up into a couple portions: __Public API__ (which is what most users will interact with), __Internal API__ (some additional methods used internally by Sizzle), and __Extension API__ (a series of extension points upon which the selector engine can be modified).
 
-## Public API
+## <a name="public-api" class="anchor" href="#public-api"><span class="mini-icon mini-icon-link"></span></a> Public API
 
 ### `Sizzle( String selector[, DOMElement|DOMDocument context[, Array results]] )`
 
@@ -89,7 +89,7 @@ __selector__: A css selector
 
 __elements__: An array of DOMElements to filter against the specified selector.
 
-## Internal API
+## <a name="internal-api" class="anchor" href="#internal-api"><span class="mini-icon mini-icon-link"></span></a> Internal API
 
 __Note:__ Most functionality should be used through the above Public API. The internal API is meant primarily for internal use, but is exposed just in case you have need for it.
 
@@ -113,13 +113,13 @@ ___isXML___: A Boolean indicating whether or not the current context is xml. The
 
 ***
 
-# Extension API
+# <a name="extension-api" class="anchor" href="#extension-api"><span class="mini-icon mini-icon-link"></span></a> Extension API
 
 ### `Sizzle.selectors.match.NAME = RegExp`
 
 This contains the regular expressions used to parse a selector into different parts to be used for finding and filtering. The name of each of the regular expressions should correspond to the names specified in the `Sizzle.selectors.find` and `Sizzle.selectors.filter` objects.
 
-## Finding
+## <a name="finding" class="anchor" href="#finding"><span class="mini-icon mini-icon-link"></span></a> Finding
 
 In order to add a new find function you'll need to add a regular expression to `match`, a function to `find`, and an order hook to `order`.
 
@@ -131,7 +131,7 @@ A method for finding some elements on a page. The specified function will only b
 
 Specifies the order in which `find` functions should be tried. For example, the typical default specifies `ID` as going first (since this is both the fastest method and is most likely to trim to results down to their smallest amount (either 0 or 1 elements).
 
-## Filtering
+## <a name="filtering" class="anchor" href="#filtering"><span class="mini-icon mini-icon-link"></span></a> Filtering
 
 To add a new filtering statement you'll need to add a regular expression to the `match` object, and optional function to `preFilter`, and a function to `filter`.
 
@@ -143,13 +143,13 @@ An optional pre-filter function which allows you to examine the matched array fr
 
 The arguments for a filter method are the element and the captures from the regex corresponding to this filter (indicated above by what is in the match, starting at index 1 since index 0 is popped off before passed to any filter).  The return result should be true or false (corresponding to if the element matches the selector).
 
-## Attributes
+## <a name="attributes" class="anchor" href="#attributes"><span class="mini-icon mini-icon-link"></span></a> Attributes
 
 ### `Sizzle.selectors.attrHandle.NAME = function( elem ) {}`
 
 Handle an attribute that needs to be tackled in a particular manner (like 'href', which has fun cross-browser issues). The return result should be the actual string value of that attribute.
 
-## Pseudo-Selectors
+## <a name="pseudo-selectors" class="anchor" href="#pseudo-selectors"><span class="mini-icon mini-icon-link"></span></a> Pseudo Selectors
 
 ### `Sizzle.selectors.pseudos.NAME = function( elem ) {}`
 
@@ -163,7 +163,7 @@ Sizzle.selectors.filters.hidden = function( elem ) {
 };
 ```
 
-#### Breaking change
+#### Differs from previous versions of Sizzle
 
 ### `Sizzle.selectors.createPseudo(function)`
 
@@ -192,7 +192,7 @@ jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isX
 
 ### `Sizzle.selectors.setFilters.NAME = function( elements, argument, not ) {}`
 
-These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. Given the current regex, any argument for setFilters is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally(as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
+These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. Given the current regex, any argument for setFilters is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally (as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
 
 ```js
 var first = function( elements, argument, not ) {
