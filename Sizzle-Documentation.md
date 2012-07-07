@@ -158,8 +158,8 @@ _The most common extension to a selector engine_: adding a new pseudo-selector. 
 For example, this is a simple pseudo-selector:
 
 ```js
-Sizzle.selectors.filters.hidden = function(elem){
-  return elem.offsetWidth === 0 || elem.offsetHeight === 0;
+Sizzle.selectors.filters.hidden = function( elem ) {
+    return elem.offsetWidth === 0 || elem.offsetHeight === 0;
 };
 ```
 
