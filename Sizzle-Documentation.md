@@ -163,9 +163,9 @@ Sizzle.selectors.filters.hidden = function( elem ) {
 };
 ```
 
-#### Differs from previous versions of Sizzle
-
 ### `Sizzle.selectors.createPseudo(function)`
+
+#### Differs from previous versions of Sizzle
 
 `createPseudo` need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is much cleaner, but differs from previous versions of Sizzle. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
 
