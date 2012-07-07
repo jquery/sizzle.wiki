@@ -192,7 +192,7 @@ jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isX
 
 ### `Sizzle.selectors.setFilters.NAME = function( elements, argument, not ) {}`
 
-These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. Given the current regex, any argument for setFilters is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally (as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
+These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. The argument for any setFilter accepting an argument is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally (as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
 
 ```js
 var first = function( elements, argument, not ) {
@@ -200,4 +200,13 @@ var first = function( elements, argument, not ) {
     return not ? elements.slice( 1 ) : [ elements[0] ];
 };
 Sizzle.selectors.setFilters.first = first;
+```
+
+It is easy to extend Sizzle, even Sizzle's POS selectors. Here is an example of changing the name of `:first` to `:uno`.
+
+```js
+Sizzle.selectors.match.POS = new RegExp( oldPOS.source.replace("first", "uno"), "gi" );
+Sizzle.selectors.setFilters.uno = Sizzle.selectors.setFilters.first;
+delete Sizzle.selectors.setFilters.first;
+Sizzle("div:uno"); // ==> [ <div> ]
 ```
