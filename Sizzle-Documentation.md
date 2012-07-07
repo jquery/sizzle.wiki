@@ -167,26 +167,27 @@ Sizzle.selectors.filters.hidden = function(elem){
 
 ### `Sizzle.selectors.createPseudo(function)`
 
-This function need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is now much cleaner, but different than previous versions of Sizzle. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
+`createPseudo` need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is much cleaner, but differs from previous versions of Sizzle. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
 
 ```js
-Sizzle.selectors.pseudos.not = Sizzle.selectors.createPseudo(function( selector, context, isXml ) {
+Sizzle.selectors.pseudos.not =
+Sizzle.selectors.createPseudo(function( selector /* the argument for not */, context, isXml ) {
     var matcher = Sizzle.compile( selector, context, isXml );
     return function( elem ) {
         return !matcher( elem );
     };
-};
+});
 ```
 
 In jQuery, this would be equivalent to:
 
 ```js
 jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isXml ) {
-    var matcher = Sizzle.compile( selector, context, isXml );
+    var matcher = jQuery.find.compile( selector, context, isXml );
     return function( elem ) {
         return !matcher( elem );
     };
-};
+});
 ```
 
 ### `Sizzle.selectors.setFilters.NAME = function( elements, argument, not ) {}`
