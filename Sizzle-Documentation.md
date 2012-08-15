@@ -4,6 +4,20 @@
 
 ***
 
+# <a name="browsers" class="anchor" href="#browsers"><span class="mini-icon mini-icon-link"></span></a> Browser Support
+
+__Note__: Sizzle's browser support may differ from the browser support of libraries that use Sizzle. Reporting issues on [Sizzle's issue tracker](https://github.com/jquery/sizzle/issues) rather than on library bug trackers will increase the probability that an issue will be addressed.
+
+Sizzle supports:
+
+* IE6+
+* FF3.0+
+* Chrome 5+
+* Safari 3+
+* Opera 9+
+
+To report a bug in any of these browsers, please [add an issue](https://github.com/jquery/sizzle/issues) with a test case from [jsfiddle](http://jsfiddle.net) or [jsbin](http://jsbin.com).
+
 # <a name="selectors" class="anchor" href="#selectors"><span class="mini-icon mini-icon-link"></span></a> Selectors
 
 Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few notable exceptions to the CSS 3 selector support (the reasoning for this decision can be [found here](http://ejohn.org/blog/selectors-that-people-actually-use/).
