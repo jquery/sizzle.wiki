@@ -171,12 +171,12 @@ Sizzle.selectors.filters.hidden = function( elem ) {
 
 ```js
 Sizzle.selectors.pseudos.not =
-Sizzle.selectors.createPseudo(function( selector /* the argument for not */, context, isXml ) {
-    var matcher = Sizzle.compile( selector, context, isXml );
-    return function( elem ) {
-        return !matcher( elem );
-    };
-});
+    Sizzle.selectors.createPseudo(function( selector /* the argument for not */, context, isXml ) {
+        var matcher = Sizzle.compile( selector, context, isXml );
+        return function( elem ) {
+            return !matcher( elem );
+        };
+    });
 ```
 
 In jQuery, this would be equivalent to:
