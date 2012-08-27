@@ -179,9 +179,9 @@ Sizzle.selectors.filters.hidden = function( elem ) {
 
 ### `Sizzle.selectors.createPseudo(function)`
 
-#### Differs from previous versions of Sizzle
+#### Note that in jQuery 1.8, the old API for creating custom pseudos with arguments was broken, but in jQuery 1.8.1+, the API is backwards-compatible. Regardless, the use of `createPseudo` is greatly encouraged.
 
-`createPseudo` need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is much cleaner, but differs from previous versions of Sizzle. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
+`createPseudo` need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is much cleaner. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
 
 ```js
 Sizzle.selectors.pseudos.not =
@@ -206,7 +206,7 @@ jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isX
 
 #### <a name="back-compat" class="anchor" href="#back-compat"><span class="mini-icon mini-icon-link"></span></a> Backwards-compatible plugins for pseudos with arguments
 
-To write a custom selector with arguments that supports all versions of Sizzle, one need only check for the presence of the `createPseudo` method. [Live example](http://jsfiddle.net/timmywil/EKtzH/)
+To write a custom selector with arguments that can take advantage of the new API and still support all versions of Sizzle, one need only check for the presence of the `createPseudo` method. The following example uses jQuery syntax. [Live example](http://jsfiddle.net/timmywil/EKtzH/)
 
 ```js
 // An implementation of a case-insensitive contains pseudo
