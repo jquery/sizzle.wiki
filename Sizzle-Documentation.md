@@ -204,6 +204,38 @@ jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isX
 });
 ```
 
+#### <a name="back-compat" class="anchor" href="#back-compat"><span class="mini-icon mini-icon-link"></span></a> Backwards-compatible plugins for pseudos with arguments
+
+To write a custom selector with arguments that supports all versions of Sizzle, one need only check for the presence of the `createPseudo` method:
+
+```js
+// An implementation of a case-insensitive contains pseudo
+// made for all versions of jQuery
+(function( $ ) {
+
+function icontains( elem, text ) {
+    return (
+        elem.textContent ||
+        elem.innerText ||
+        $( elem ).text() ||
+        ""
+    ).toLowerCase().indexOf( (text || "").toLowerCase() ) > -1;
+}
+
+$.expr[':'].icontains = $.expr.createPseudo ?
+    $.expr.createPseudo(function( text ) {
+        return function( elem ) {
+            return icontains( elem, text );
+        };
+    }) :
+    function( elem, i, match ) {
+        return icontains( elem, match[3] );
+    };
+
+})( jQuery );
+```
+
+
 ### `Sizzle.selectors.setFilters.NAME = function( elements, argument, not ) {}`
 
 These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. The argument for any setFilter accepting an argument is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally (as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
