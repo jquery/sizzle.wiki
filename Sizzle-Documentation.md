@@ -206,7 +206,7 @@ jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isX
 
 #### <a name="back-compat" class="anchor" href="#back-compat"><span class="mini-icon mini-icon-link"></span></a> Backwards-compatible plugins for pseudos with arguments
 
-To write a custom selector with arguments that supports all versions of Sizzle, one need only check for the presence of the `createPseudo` method:
+To write a custom selector with arguments that supports all versions of Sizzle, one need only check for the presence of the `createPseudo` method. [Live example](http://jsfiddle.net/timmywil/EKtzH/)
 
 ```js
 // An implementation of a case-insensitive contains pseudo
