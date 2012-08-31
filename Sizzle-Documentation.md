@@ -20,7 +20,7 @@ To report a bug in any of these browsers, please [add an issue](https://github.c
 
 # <a name="selectors" class="anchor" href="#selectors"><span class="mini-icon mini-icon-link"></span></a> Selectors
 
-Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few notable exceptions to the CSS 3 selector support (the reasoning for this decision can be [found here](http://ejohn.org/blog/selectors-that-people-actually-use/).
+Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few notable exceptions to the CSS 3 selector support (the reasoning for this decision can be [found here](http://ejohn.org/blog/selectors-that-people-actually-use/). The following psuedo-selectors are _not_ supported:
 
 * :root
 * :target
@@ -28,7 +28,7 @@ Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-select
 * :nth-of-type / :nth-last-of-type / :first-of-type / :last-of-type / :only-of-type
 * :lang()
 
-Note: If there is [enough push](https://github.com/jquery/sizzle/issues/44) for any of these selectors, it can be added.
+Note: If there is [enough push](https://github.com/jquery/sizzle/issues/44) for any of these selectors, they can be added.
 
 In addition to the CSS 3 Selectors Sizzle supports the following additional selectors or conventions.
 
