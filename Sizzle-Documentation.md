@@ -135,15 +135,11 @@ This contains the regular expressions used to parse a selector into different pa
 
 ## <a name="finding" class="anchor" href="#finding"><span class="mini-icon mini-icon-link"></span></a> Finding
 
-In order to add a new find function you'll need to add a regular expression to `match`, a function to `find`, and an order hook to `order`.
+In order to add a new find function you'll need to add a regular expression to `match`, a function to `find`, and add "|" + NAME to the `Sizzle.selectors.order` regex.
 
 ### `Sizzle.selectors.find.NAME = function( match, context, isXML ) {}`
 
 A method for finding some elements on a page. The specified function will only be called, at most, once per selector. `match` is the array of results returned from matching your specified regular expression against the selector, `context` is the DOMElement or DOMDocument from which selection will occur, and `isXML` is a boolean value letting you know if you're currently operating within an XML document.
-
-### `Sizzle.selectors.order = [ 'NAME', 'NAME2', ... ]`
-
-Specifies the order in which `find` functions should be tried. For example, the typical default specifies `ID` as going first (since this is both the fastest method and is most likely to trim to results down to their smallest amount (either 0 or 1 elements).
 
 ## <a name="filtering" class="anchor" href="#filtering"><span class="mini-icon mini-icon-link"></span></a> Filtering
 
