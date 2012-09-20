@@ -107,9 +107,9 @@ __elements__: An array of DOMElements to filter against the specified selector.
 
 __Note:__ Most functionality should be used through the above Public API. The internal API is meant primarily for internal use, but is exposed just in case you have need for it.
 
-### `Sizzle.compile( selector, context[, isXML] )`
+### `Sizzle.compile( selector )`
 
-This method can be called to add a selector to the internal cache of compiled selectors to be used in a later selection. For instance, if writing a plugin, you may find it useful to add a custom selector you know will be used by the user at a later time. Call `Sizzle.compile( ":myCustomPseudo", document )` and it's cached.
+This method can be called to add a selector to the internal cache of compiled selectors to be used in a later selection. For instance, if writing a plugin, you may find it useful to add a custom selector you know will be used by the user at a later time. Call `Sizzle.compile(":myCustomPseudo")` and it's cached.
 
 ### `Sizzle.selectors.cacheLength = Number`
 
@@ -181,8 +181,8 @@ Sizzle.selectors.filters.hidden = function( elem ) {
 
 ```js
 Sizzle.selectors.pseudos.not =
-    Sizzle.selectors.createPseudo(function( selector /* the argument for not */, context, isXml ) {
-        var matcher = Sizzle.compile( selector, context, isXml );
+    Sizzle.selectors.createPseudo(function( selector /* the argument for not */ ) {
+        var matcher = Sizzle.compile( selector );
         return function( elem ) {
             return !matcher( elem );
         };
@@ -192,8 +192,8 @@ Sizzle.selectors.pseudos.not =
 In jQuery, this would be equivalent to:
 
 ```js
-jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector, context, isXml ) {
-    var matcher = jQuery.find.compile( selector, context, isXml );
+jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector ) {
+    var matcher = jQuery.find.compile( selector );
     return function( elem ) {
         return !matcher( elem );
     };
