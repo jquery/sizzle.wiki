@@ -20,7 +20,7 @@ To report a bug in any of these browsers, please [add an issue](https://github.c
 
 # <a name="selectors" class="anchor" href="#selectors"><span class="mini-icon mini-icon-link"></span></a> Selectors
 
-Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few exceptions to CSS3 selector support. These exceptions are only limited to selectors that would require events added to the DOM to keep track of the state of elements. For instance, the following psuedo-selectors are _not_ supported:
+Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few exceptions to CSS3 selector support. These exceptions are only limited to selectors that would require events added to the DOM to keep track of the state of elements. For instance, the following pseudo-selectors are _not_ supported:
 
 * `:hover`
 * `:active`
