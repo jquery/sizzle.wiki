@@ -159,7 +159,7 @@ The arguments for a filter method are the element and the captures from the rege
 
 ## <a name="attributes" class="anchor" href="#attributes"><span class="mini-icon mini-icon-link"></span></a> Attributes
 
-### `Sizzle.selectors.attrHandle.NAME = function( elem ) {}`
+### `Sizzle.selectors.attrHandle.LOWERCASE_NAME = function( elem, casePreservedName, isXML ) {}`
 
 Handle an attribute that needs to be tackled in a particular manner (like 'href', which has fun cross-browser issues). The return result should be the actual string value of that attribute.
 
@@ -236,7 +236,7 @@ $.expr[':'].icontains = $.expr.createPseudo ?
 ```
 
 
-### `Sizzle.selectors.setFilters.NAME = function( elements, argument, not ) {}`
+### `Sizzle.selectors.setFilters.LOWERCASE_NAME = function( elements, argument, not ) {}`
 
 These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. The argument for any setFilter accepting an argument is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally (as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
 
