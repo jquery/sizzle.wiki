@@ -256,3 +256,11 @@ Sizzle.selectors.setFilters.uno = Sizzle.selectors.setFilters.first;
 delete Sizzle.selectors.setFilters.first;
 Sizzle("div:uno"); // ==> [ <div> ]
 ```
+
+### Thanks
+
+Special thanks goes out to these folks. Without their contributions to the open source community, Sizzle would not be what it is today.
+
+- Diego Perini and [NWMatcher](http://javascript.nwbox.com/NWMatcher/)
+- The creators of the [Slick selector engine](http://mootools.net/docs/core/Slick/Slick) used in mootools
+- Samuel Lebeau for writing [bouncer](https://github.com/samleb/bouncer), a small bottom-up element matcher
