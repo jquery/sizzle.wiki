@@ -257,7 +257,7 @@ delete Sizzle.selectors.setFilters.first;
 Sizzle("div:uno"); // ==> [ <div> ]
 ```
 
-### Thanks
+## Thanks
 
 Special thanks goes out to these folks. Without their contributions to the open source community, Sizzle would not be what it is today.
 
