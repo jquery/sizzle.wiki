@@ -13,8 +13,8 @@ Sizzle supports:
 * IE6+
 * FF3.0+
 * Chrome 5+
-* Safari 3+
-* Opera 9+
+* Safari 4+
+* Opera 10.6+
 
 To report a bug in any of these browsers, please [add an issue](https://github.com/jquery/sizzle/issues) with a test case from [jsfiddle](http://jsfiddle.net) or [jsbin](http://jsbin.com).
 
