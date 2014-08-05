@@ -14,7 +14,7 @@ Sizzle supports:
 * FF3.6+
 * Chrome 14+
 * Safari 4.0+
-* Opera 11.6+ (should work on 10.6 too but it is not regularly tested for this version)
+* Opera 11.6+ (should work on 10.6 too but it is not regularly tested on this version)
 * iOS 5.1+
 * Anroid 2.3, 4.0+
 
