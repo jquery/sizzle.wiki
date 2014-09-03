@@ -113,9 +113,9 @@ __elements__: An array of DOMElements to filter against the specified selector.
 
 __Note:__ Most functionality should be used through the above Public API. The internal API is meant primarily for internal use, but is exposed just in case you have need for it.
 
-### `Sizzle.selectors.cacheLength = Number`
+### `Sizzle.selectors.cacheLength = positive Number`
 
-Most of the time, it should not be necessary to adjust the size of the selector cache. However, the size of the internal cache can be adjusted to hold more or less compiled selector functions. The default is currently 50.
+Internal caches hold compiled selector functions and tokenization objects. Their initial size is currently 50, but can be set to any positive number.
 
 ### `Sizzle.compile( selector )`
 
