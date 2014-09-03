@@ -119,7 +119,7 @@ Most of the time, it should not be necessary to adjust the size of the selector 
 
 ### `Sizzle.compile( selector )`
 
-This method can be called to add a selector to the internal cache of compiled selectors to be used in a later selection. For instance, if writing a plugin, you may find it useful to add a custom selector you know will be used by the user at a later time. Call `Sizzle.compile(":myCustomPseudo")` and it's cached.
+This method compiles a selector function and caches it for later use. For instance, you may want to call `Sizzle.compile(".myWidget:myPseudo")` during initialization of a plugin to save some time during the first selection of matching elements.
 
 __returns(Function)__: The compiled function to be used when filtering the set of possibly matching elements.
 
