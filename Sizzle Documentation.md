@@ -85,7 +85,7 @@ __selector__: A css selector
 
 ___context___: An element or document to use as the context for finding elements. The default is the current document.
 
-___results___: Optionally pass an array or array-like object to which Sizzle will append the elements (for instance, jQuery passes the jQuery object here).
+___results___: Optionally pass an array or array-like object to which Sizzle will append the elements (for instance, jQuery passes the jQuery object here). An array-like object is defined as an object containing elements with an accurate length property and a push method for adding elements to the object.
 
 ### `Sizzle.matchesSelector( DOMElement element, String selector )`
 
