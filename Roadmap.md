@@ -5,5 +5,5 @@
 - Remove POS selectors *([293](https://github.com/jquery/sizzle/issues/293))*
 
 
-### Coming to v2.0.0
+### Coming to v3.0.0
 - Align browser support with jQuery compat and remove all legacy code *([294](https://github.com/jquery/sizzle/issues/294))*
