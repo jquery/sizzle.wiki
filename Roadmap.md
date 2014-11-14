@@ -7,3 +7,4 @@
 
 ### Coming to v3.0.0
 - Align browser support with jQuery compat and remove all legacy code *([294](https://github.com/jquery/sizzle/issues/294))*
+- Support ShadowRoot nodes *([296](https://github.com/jquery/sizzle/issues/296))*
