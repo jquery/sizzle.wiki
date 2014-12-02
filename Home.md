@@ -6,168 +6,176 @@
 
 # <a name="browsers" class="anchor" href="#browsers"><span class="mini-icon mini-icon-link"></span></a> Browser Support
 
-__Note__: Sizzle's browser support may differ from the browser support of libraries that use Sizzle. Reporting issues on [Sizzle's issue tracker](https://github.com/jquery/sizzle/issues) rather than on library bug trackers will increase the probability that an issue will be addressed.
+__Note__: Browser support may differ between standalone Sizzle and libraries that include Sizzle. Please report issues on [Sizzle's issue tracker](https://github.com/jquery/sizzle/issues), rather than the trackers for disparate libraries.
 
 Sizzle supports:
 
-* IE6+
-* FF3.6+
+* IE 6+
+* FF 3.6+
 * Chrome 14+
 * Safari 4.0+
-* Opera 11.6+ (should work on 10.6 too but it is not regularly tested on this version)
+* Opera 11.6+
 * iOS 5.1+
-* Anroid 2.3, 4.0+
+* Android 2.3, 4.0+
 
 To report a bug in any of these browsers, please [add an issue](https://github.com/jquery/sizzle/issues) with a test case from [jsfiddle](http://jsfiddle.net) or [jsbin](http://jsbin.com).
 
-# <a name="selectors" class="anchor" href="#selectors"><span class="mini-icon mini-icon-link"></span></a> Selectors
+# <a name="selectors" class="anchor" href="#selectors"><span class="mini-icon mini-icon-link"></span></a>Selectors
 
-Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/) - this even includes some parts that are infrequently implemented such as escaped selectors (".foo\\+bar"), Unicode selectors, and results returned in document order. There are a few exceptions to CSS3 selector support. These exceptions are only limited to selectors that would require events added to the DOM to keep track of the state of elements. For instance, the following pseudo-selectors are _not_ supported:
+## CSS3
+
+Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/), including escaped selectors (`.foo\\+bar`), Unicode selectors, and results returned in document order. The only exceptions are those that would require additional DOM events to keep track of the state of elements. 
+
+As such, the following pseudo-selectors are _not_ supported:
 
 * `:hover`
 * `:active`
 * `:visited`
-* `:link` (this is the opposite of `:visited` and also requires an event)
+* `:link` - opposite of `:visited`
 
-__Note: Some CSS3 selectors were not supported until version 1.9. These were added in 1.9:__
+__Note__: These CSS3 pseudo-selectors were unsupported prior to v1.9:
 
 * `:target`
 * `:root`
 * `:nth-last-child`
-* `:nth-of-type` / `:nth-last-of-type` / `:first-of-type` / `:last-of-type` / `:only-of-type`
+* `:nth-of-type`, `:nth-last-of-type`, `:first-of-type`, `:last-of-type`, `:only-of-type`
 * `:lang()`
 
-In addition to the CSS 3 Selectors Sizzle supports the following additional selectors or conventions.
+## Other selectors and conventions
 
-__Changes__
+#### Changes
 
-* `:not(a.b)`, `:not(div > p)`, `:not(div, p)`: Sizzle supports complex selectors in `:not()` (most browsers only support `:not(a)`, for example).
-* `:not(:not(a))`, `:not(:has(div:first-child))`: Sizzle supports nested pseudos.
+__Note__: Some browsers lack support for complex selectors.
 
-__Additions__
+* Complex selectors in `:not()`; e.g. `:not(a.b)`, `:not(div > p)`, `:not(div, p)`
+* Nested pseudo-selectors; e.g. `:not(:not(a))`, `:not(:has(div:first-child))`
 
-* `[NAME!=VALUE]`: Finds all elements whose NAME attribute doesn't match the specified value. Is equivalent to `:not([NAME=VALUE])`.
-* `:contains(TEXT)`: Finds all elements whose textual context contains the word 'TEXT' (case-sensitive).
-* `:header`: Finds all elements that are header elements (h1, h2, h3, h4, h5, h6).
-* `:parent`: Finds all elements that contain another element.
+#### Additions
 
-__Positional Selector Additions__
+* `[NAME!=VALUE]`: Find elements whose NAME attribute doesn't match the specified value. Equivalent to `:not([NAME=VALUE])`.
+* `:contains(TEXT)`: Find elements with textContent containing the word 'TEXT'. Case-sensitive.
+* `:header`: Find header elements (h1, h2, h3, h4, h5, h6).
+* `:parent`: Find the parent element of a child.
 
-The word positional here refers to an element's placement in the set after a selection, based on document order. For instance, `div:first` would return an array containing the first div on the page and `div:first em` would initially get the first div on the page, then all of the em's within that div. This works by first doing a selection for divs, retrieving the first one from that set, then using that div as the context for finding all em's. Note that all positional selectors are zero-indexed (corresponding to array positions).
+#### Positional Selector Additions
 
-* `:first`/`:last`: Finds the first or last matching element on the page.
-* `:even`/`:odd`: Finds every other element on the page (counting begins at 0, so `:even` would match the first element).
-* `:eq`/`:nth`: Finds the nth element on the page (e.g. `:eq(5)` finds the 6th element on the page).
-* `:lt`/`:gt`: Finds all elements at positions less than or greater than the specified positions.
+In this context, "positional" refers to an element's placement in the set after a selection, based on document order. For example, `div:first` would return an array containing the first `div` on the page, while `div:first em` would target the first `div` on the page and select all `em` elements within. 
 
-__Form Selector Additions__
+__Note__: Positional selectors begin at zero.
 
-* `:input`: Finds all input elements (includes textareas, selects, and buttons).
-* `:text`, `:checkbox`, `:file`, `:password`, `:submit`, `:image`, `:reset`, `:button`: Finds the input element with the specified input type (`:button` also finds button elements).
+* `:first`/`:last`: Find the first/last matching element
+* `:even`/`:odd`: Find even/odd-numbered elements
+* `:eq`/`:nth`: Find the nth element; e.g. `:eq(5)` finds the 6th element
+* `:lt`/`:gt`: Find elements at positions above/below the specified position
+
+#### Form Selector Additions
+
+__Note__: In this context, `button`, `select`, and `textarea` are considered to be `input` elements.
+
+* `:input`: Find input elements
+* `:text`, `:checkbox`, `:file`, `:password`, `:submit`, `:image`, `:reset`, `:button`: Find input elements with the specified input type
 
 ***
 
 # <a name="api" class="anchor" href="#api"><span class="mini-icon mini-icon-link"></span></a> API
 
-The Sizzle API is broken up into a couple portions: __Public API__ (which is what most users will interact with), __Internal API__ (some additional methods used internally by Sizzle), and __Extension API__ (a series of extension points upon which the selector engine can be modified).
+The Sizzle API consists of 3 parts:
+
+* The __[Public API](#public-api)__, which users interact with.
+* The __[Extension API](#extension-api)__, for modifications to the selector engine.
+* The __[Internal API](#extension-api)__, used internally by Sizzle.
 
 ## <a name="public-api" class="anchor" href="#public-api"><span class="mini-icon mini-icon-link"></span></a> Public API
 
-### `Sizzle( String selector[, DOMElement|DOMDocument context[, Array results]] )`
+#### `Sizzle( String selector[, DOMElement|DOMDocument context[, Array results]] )`
 
-This is the main function for finding elements. It will use querySelectorAll if available.
+The main function for finding elements. Uses `querySelectorAll` if available.
 
-__returns__ (Array): all of the elements matching the selector
-
-_Parameters_
-
-__selector__: A css selector
-
-___context___: An element or document to use as the context for finding elements. The default is the current document.
-
-___results___: Optionally pass an array or array-like object to which Sizzle will append the elements (for instance, jQuery passes the jQuery object here). An array-like object is defined as an object containing elements with an accurate length property and a push method for adding elements to the object.
-
-### `Sizzle.matchesSelector( DOMElement element, String selector )`
-
-Uses native matchesSelector if available.
-
-__returns__(Boolean): whether the given element matches the selector
+__returns__ (Array): All elements matching the selector
 
 _Parameters_
 
-__element__: A DOMElement against which Sizzle will test the selector
+__selector__: A CSS selector
 
-__selector__: A css selector
+___context___: An element or document to use as the context for finding elements. Defaults to `document`.
 
-### `Sizzle.matches( String selector, Array<DOMElement> elements )`
+___results___: Optionally pass an array or an array-like object, to which Sizzle will append results. For example, this is where jQuery passes the jQuery object. An "array-like object" is an object containing both elements with an accurate length property and a push method for adding elements to the object.
 
-__returns__(Array): All the elements in the set that match the given selector.
+#### `Sizzle.matchesSelector( DOMElement element, String selector )`
 
-_Parameters_
+Uses native `matchesSelector` if available
 
-__selector__: A css selector
-
-__elements__: An array of DOMElements to filter against the specified selector.
-
-## <a name="internal-api" class="anchor" href="#internal-api"><span class="mini-icon mini-icon-link"></span></a> Internal API
-
-__Note:__ Most functionality should be used through the above Public API. The internal API is meant primarily for internal use, but is exposed just in case you have need for it.
-
-### `Sizzle.selectors.cacheLength = positive Number`
-
-Internal caches hold compiled selector functions and tokenization objects. Their initial size is currently 50, but can be set to any positive number.
-
-### `Sizzle.compile( selector )`
-
-This method compiles a selector function and caches it for later use. For instance, you may want to call `Sizzle.compile(".myWidget:myPseudo")` during initialization of a plugin to save some time during the first selection of matching elements.
-
-__returns(Function)__: The compiled function to be used when filtering the set of possibly matching elements.
+__returns__(Boolean): Whether the given element matches the selector
 
 _Parameters_
 
-__selector__: A css selector
+__element__: A `DOMElement` against which Sizzle will test the selector
 
-***
+__selector__: A CSS selector
 
-# <a name="extension-api" class="anchor" href="#extension-api"><span class="mini-icon mini-icon-link"></span></a> Extension API
+#### `Sizzle.matches( String selector, Array<DOMElement> elements )`
 
-### `Sizzle.selectors.match.NAME = RegExp`
+__returns__(Array): Elements in the set that match the given selector
 
-This contains the regular expressions used to parse a selector into different parts to be used for finding and filtering. The name of each of the regular expressions should correspond to the names specified in the `Sizzle.selectors.find` and `Sizzle.selectors.filter` objects.
+_Parameters_
 
-## <a name="finding" class="anchor" href="#finding"><span class="mini-icon mini-icon-link"></span></a> Finding
+__selector__: A CSS selector
 
-In order to add a new find function you'll need to add a regular expression to `match`, a function to `find`, and add "|" + NAME to the `Sizzle.selectors.order` regex.
+__elements__: An array of `DOMElements` to filter against the specified selector
 
-### `Sizzle.selectors.find.NAME = function( match, context, isXML ) {}`
+## <a name="extension-api" class="anchor" href="#extension-api"><span class="mini-icon mini-icon-link"></span></a> Extension API
 
-A method for finding some elements on a page. The specified function will only be called, at most, once per selector. `match` is the array of results returned from matching your specified regular expression against the selector, `context` is the DOMElement or DOMDocument from which selection will occur, and `isXML` is a boolean value letting you know if you're currently operating within an XML document.
+#### `Sizzle.selectors.match.NAME = RegExp`
 
-## <a name="filtering" class="anchor" href="#filtering"><span class="mini-icon mini-icon-link"></span></a> Filtering
+This contains the regular expressions used to parse a selector into different parts, to be used for finding and filtering. The name of each of the regular expressions should correspond to the names specified in the `Sizzle.selectors.find` and `Sizzle.selectors.filter` objects.
 
-To add a new filtering statement you'll need to add a regular expression to the `match` object, and optional function to `preFilter`, and a function to `filter`.
+### <a name="finding" class="anchor" href="#finding"><span class="mini-icon mini-icon-link"></span></a> Finding
 
-### `Sizzle.selectors.preFilter.NAME = function( match ) {}`
+In order to add a new find function:
 
-An optional pre-filter function which allows you to examine the matched array from the corresponding regular expression and return a new matched array (which will be passed and flattened as arguments to the corresponding filter function). This allows you to remove some of the repetitive processing that might need to occur in a filter function.
+* A regular expression must be added to the `match` object.
+* A function to `find` must be defined.
+* `"|" + NAME` must be appended to the `Sizzle.selectors.order` regex.
 
-#### `Sizzle.selectors.filter.NAME: function( element, match[1][, match[2], match[3], ...] ) {}`
+#### `Sizzle.selectors.find.NAME = function( match, context, isXML ) {}`
 
-The arguments for a filter method are the element and the captures from the regex corresponding to this filter (indicated above by what is in the match, starting at index 1 since index 0 is popped off before passed to any filter).  The return result should be true or false (corresponding to if the element matches the selector).
+A method for finding some elements on a page. The specified function will be called no more than once per selector. 
 
-## <a name="attributes" class="anchor" href="#attributes"><span class="mini-icon mini-icon-link"></span></a> Attributes
+* `match` is the array of results returned from matching the specified regex against the selector.
+* `context` is the DOMElement or DOMDocument from which selection will occur.
+* `isXML` is a boolean value indicating whether the function is currently operating within an XML document.
 
-### `Sizzle.selectors.attrHandle.LOWERCASE_NAME = function( elem, casePreservedName, isXML ) {}`
+### <a name="filtering" class="anchor" href="#filtering"><span class="mini-icon mini-icon-link"></span></a> Filtering
 
-Handle an attribute that needs to be tackled in a particular manner (like 'href', which has fun cross-browser issues). The return result should be the actual string value of that attribute.
+In order to add a new filtering statement:
 
-## <a name="pseudo-selectors" class="anchor" href="#pseudo-selectors"><span class="mini-icon mini-icon-link"></span></a> Pseudo Selectors
+* A regular expression must be added to the `match` object.
+* A function may be optionally passed to `preFilter`.
+* A function to `filter` must be defined.
 
-### `Sizzle.selectors.pseudos.NAME = function( elem ) {}`
+#### `Sizzle.selectors.preFilter.NAME = function( match ) {}`
 
-_The most common extension to a selector engine_: adding a new pseudo-selector. The return result from this function should be a boolean (true if the element matches the selector, false if not).
+An optional pre-filter function which allows filtering of the matched array against the corresponding regular expression, which will return a new matched array. This matched array will eventually be passed and flattened as arguments against the corresponding filter function. This is intended to clean up some of the repetitive processing that occurs in a filter function.
 
-For example, this is a simple pseudo-selector:
+##### `Sizzle.selectors.filter.NAME: function( element, match[1][, match[2], match[3], ...] ) {}`
+
+__Note:__ `match[0]` will be deleted prior to being passed to a filter, and must not be used.
+
+The arguments for a filter method are the element and the captures from the regex corresponding to this filter (indicated above by what is in the match, starting at index 1). The return result must be boolean; true if the element matches the selector, false if not.
+
+### <a name="attributes" class="anchor" href="#attributes"><span class="mini-icon mini-icon-link"></span></a> Attributes
+
+#### `Sizzle.selectors.attrHandle.LOWERCASE_NAME = function( elem, casePreservedName, isXML ) {}`
+
+Handle an attribute which requires specialized processing (such as `href`, which has cross-browser issues). The return result must be the actual string value of that attribute.
+
+### <a name="pseudo-selectors" class="anchor" href="#pseudo-selectors"><span class="mini-icon mini-icon-link"></span></a> Pseudo-selectors (pseudos)
+
+#### `Sizzle.selectors.pseudos.NAME = function( elem ) {}`
+
+_The most common extension to a selector engine_: adding a new pseudo. The return result from this function must be boolean; true if the element matches the selector, false if not.
+
+For example, this is a simple pseudo:
 
 ```js
 Sizzle.selectors.filters.hidden = function( elem ) {
@@ -175,15 +183,19 @@ Sizzle.selectors.filters.hidden = function( elem ) {
 };
 ```
 
-### `Sizzle.selectors.createPseudo(function)`
+#### `Sizzle.selectors.createPseudo(function)`
 
-#### Note that in jQuery 1.8, the old API for creating custom pseudos with arguments was broken, but in jQuery 1.8.1+, the API is backwards-compatible. Regardless, the use of `createPseudo` is greatly encouraged.
+`createPseudo` is only required if the custom pseudo-selector accepts an argument. 
 
-`createPseudo` need only be used if your custom pseudo accepts an argument. With the parser now compiling a function of functions, creating custom pseudos with arguments is much cleaner. For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
+__Note__: In jQuery 1.8 and earlier, the API for creating custom pseudos with arguments was broken. In jQuery 1.8.1+, the API is backwards-compatible. Regardless, the use of `createPseudo` is greatly encouraged.
+
+Now that the parser compiles a single function containing other functions, custom pseudo-selectors with arguments are much cleaner. 
+
+For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
 
 ```js
 Sizzle.selectors.pseudos.not =
-    Sizzle.selectors.createPseudo(function( selector /* the argument for not */ ) {
+    Sizzle.selectors.createPseudo(function( selector /* argument for NOT */ ) {
         var matcher = Sizzle.compile( selector );
         return function( elem ) {
             return !matcher( elem );
@@ -202,9 +214,11 @@ jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector ) {
 });
 ```
 
-#### <a name="back-compat" class="anchor" href="#back-compat"><span class="mini-icon mini-icon-link"></span></a> Backwards-compatible plugins for pseudos with arguments
+##### <a name="back-compat" class="anchor" href="#back-compat"><span class="mini-icon mini-icon-link"></span></a> Backwards-compatible plugins for pseudos with arguments
 
-To write a custom selector with arguments that can take advantage of the new API and still support all versions of Sizzle, one need only check for the presence of the `createPseudo` method. The following example uses jQuery syntax. [Live example](http://jsfiddle.net/timmywil/EKtzH/)
+In order to write a custom selector with arguments that can take advantage of the new API, yet still support all versions of Sizzle, check for the `createPseudo` method. 
+
+The following example uses jQuery syntax. [Live example](http://jsfiddle.net/timmywil/EKtzH/)
 
 ```js
 // An implementation of a case-insensitive contains pseudo
@@ -234,9 +248,11 @@ $.expr[':'].icontains = $.expr.createPseudo ?
 ```
 
 
-### `Sizzle.selectors.setFilters.LOWERCASE_NAME = function( elements, argument, not ) {}`
+#### `Sizzle.selectors.setFilters.LOWERCASE_NAME = function( elements, argument, not ) {}`
 
-These filters are run after a previous part of a selector has already returned results and you'd like to reduce the set somehow. setFilters are found from matching `Sizzle.selectors.match.POS`. The argument for any setFilter accepting an argument is expected to be a digit. The `not` argument indicates whether or not the result should be opposite of what they are normally (as in `div:not(:first)`). For example, the code for the `:first` setFilter is similar to:
+These filters are run after a previous part of a selector has already returned results. `setFilters` are found from matching `Sizzle.selectors.match.POS`. When applicable, `argument` is expected to be an integer. The `not` argument is a boolean indicating whether the result should be inverted (as in `div:not(:first)`). 
+
+For example, the code for the `:first` setFilter is similar to:
 
 ```js
 var first = function( elements, argument, not ) {
@@ -246,7 +262,7 @@ var first = function( elements, argument, not ) {
 Sizzle.selectors.setFilters.first = first;
 ```
 
-It is easy to extend Sizzle, even Sizzle's POS selectors. Here is an example of changing the name of `:first` to `:uno`.
+It is easy to extend Sizzle -- even Sizzle's `POS` selectors. For example, to rename `:first` as `:uno`:
 
 ```js
 Sizzle.selectors.match.POS = new RegExp( oldPOS.source.replace("first", "uno"), "gi" );
@@ -255,10 +271,31 @@ delete Sizzle.selectors.setFilters.first;
 Sizzle("div:uno"); // ==> [ <div> ]
 ```
 
-## Thanks
+## <a name="internal-api" class="anchor" href="#internal-api"><span class="mini-icon mini-icon-link"></span></a> Internal API
 
-Special thanks goes out to these folks. Without their contributions to the open source community, Sizzle would not be what it is today.
+__Note:__ Functionality should be accessed via the Public and Extension APIs. While the Internal API is intended specifically for internal use, it has been exposed for edge cases.
 
-- Diego Perini and [NWMatcher](http://javascript.nwbox.com/NWMatcher/)
-- The creators of the [Slick selector engine](http://mootools.net/docs/core/Slick/Slick) used in mootools
-- Samuel Lebeau for writing [bouncer](https://github.com/samleb/bouncer), a small bottom-up element matcher
+### `Sizzle.selectors.cacheLength = positive integer`
+
+Internal cache holding compiled selector functions and tokenization objects. Defaults to 50, but can be set to any positive integer.
+
+### `Sizzle.compile( selector )`
+
+This method compiles a selector function and caches it for later use. For example, calling `Sizzle.compile(".myWidget:myPseudo")` during initialization of a plugin will speed up the first selection of matching elements.
+
+__returns(Function)__: The compiled function to be used when filtering the set of possibly matching elements
+
+_Parameters_
+
+__selector__: A CSS selector
+
+***
+
+
+# Thanks
+
+Special thanks goes out to the following. Without their contributions to the open source community, Sizzle would not be where it is today.
+
+* Diego Perini and [NWMatcher](http://javascript.nwbox.com/NWMatcher/).
+* The creators of the [Slick selector engine](http://mootools.net/docs/core/Slick/Slick) used in mootools.
+* Samuel Lebeau for writing [bouncer](https://github.com/samleb/bouncer), a small bottom-up element matcher.
