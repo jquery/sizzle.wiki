@@ -84,7 +84,7 @@ The Sizzle API consists of 3 parts:
 
 ## <a name="public-api" class="anchor" href="#public-api"><span class="mini-icon mini-icon-link"></span></a> Public API
 
-#### `Sizzle( String selector[, DOMElement|DOMDocument context[, Array results]] )`
+#### `Sizzle( String selector[, DOMNode context[, Array results]] )`
 
 The main function for finding elements. Uses `querySelectorAll` if available.
 
@@ -94,7 +94,8 @@ _Parameters_
 
 __selector__: A CSS selector
 
-___context___: An element or document to use as the context for finding elements. Defaults to `document`.
+___context___: An element, document, or document fragment to use as the context for finding elements. Defaults to `document`.  
+__Note:__ Prior to version 2.1, document fragments were not valid here.
 
 ___results___: An array or an array-like object, to which Sizzle will append results. For example, jQuery passes a jQuery collection. An "array-like object" is an object with a nonnegative numeric `length` property and a `push` method.
 
