@@ -274,9 +274,9 @@ Sizzle("div:uno"); // ==> [ <div> ]
 
 __Note:__ Functionality should be accessed via the Public and Extension APIs. While the Internal API is intended specifically for internal use, it has been exposed for edge cases.
 
-### `Sizzle.selectors.cacheLength = positive integer`
+### `Sizzle.selectors.cacheLength`
 
-Internal cache holding compiled selector functions and tokenization objects. Defaults to 50, but can be set to any positive integer.
+Sizzle internally caches compiled selector functions and tokenization objects. The length of these caches defaults to 50, but can be set to any positive integer by assigning to this property.
 
 ### `Sizzle.compile( selector )`
 
