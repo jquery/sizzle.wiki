@@ -24,16 +24,15 @@ To report a bug in any of these browsers, please [add an issue](https://github.c
 
 ## CSS3
 
-Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/), including escaped selectors (`.foo\\+bar`), Unicode selectors, and results returned in document order. The only exceptions are those that would require additional DOM events to keep track of the state of elements. 
+Sizzle supports virtually all [CSS 3 Selectors](http://www.w3.org/TR/css3-selectors/), including escaped selectors (`.foo\+bar`), Unicode selectors, and results returned in document order. The only exceptions are those that would require additional DOM event listeners to keep track of the state of elements. 
 
 As such, the following pseudo-selectors are _not_ supported:
 
 * `:hover`
 * `:active`
-* `:visited`
-* `:link` - opposite of `:visited`
+* `:visited`, `:link`
 
-__Note__: These CSS3 pseudo-selectors were unsupported prior to v1.9:
+__Note__: These CSS3 pseudo-selectors were unsupported prior to version 1.9:
 
 * `:target`
 * `:root`
@@ -55,13 +54,13 @@ __Note__: Some browsers lack support for complex selectors.
 * `[NAME!=VALUE]`: Find elements whose NAME attribute doesn't match the specified value. Equivalent to `:not([NAME=VALUE])`.
 * `:contains(TEXT)`: Find elements with textContent containing the word 'TEXT'. Case-sensitive.
 * `:header`: Find header elements (h1, h2, h3, h4, h5, h6).
-* `:parent`: Find the parent element of a child.
+* `:parent`: Find elements with at least one child node (either text or an element).
 
 #### Positional Selector Additions
 
-In this context, "positional" refers to an element's placement in the set after a selection, based on document order. For example, `div:first` would return an array containing the first `div` on the page, while `div:first em` would target the first `div` on the page and select all `em` elements within. 
+In this context, "positional" refers to an element's placement in the collection after a selection, based on document order. For example, `div:first` would return an array containing the first `div` on the page, while `div:first em` would target the first `div` on the page and select all `em` elements within. 
 
-__Note__: Positional selectors begin at zero.
+__Note__: Positional indexes begin at zero.
 
 * `:first`/`:last`: Find the first/last matching element
 * `:even`/`:odd`: Find even/odd-numbered elements
@@ -70,7 +69,7 @@ __Note__: Positional selectors begin at zero.
 
 #### Form Selector Additions
 
-__Note__: In this context, `button`, `select`, and `textarea` are considered to be `input` elements.
+__Note__: In this context, `input`, `button`, `select`, and `textarea` are all considered to be input elements.
 
 * `:input`: Find input elements
 * `:text`, `:checkbox`, `:file`, `:password`, `:submit`, `:image`, `:reset`, `:button`: Find input elements with the specified input type
@@ -99,7 +98,7 @@ __selector__: A CSS selector
 
 ___context___: An element or document to use as the context for finding elements. Defaults to `document`.
 
-___results___: Optionally pass an array or an array-like object, to which Sizzle will append results. For example, this is where jQuery passes the jQuery object. An "array-like object" is an object containing both elements with an accurate length property and a push method for adding elements to the object.
+___results___: An array or an array-like object, to which Sizzle will append results. For example, jQuery passes a jQuery collection. An "array-like object" is an object with a nonnegative numeric `length` property and a `push` method.
 
 #### `Sizzle.matchesSelector( DOMElement element, String selector )`
 
@@ -115,7 +114,7 @@ __selector__: A CSS selector
 
 #### `Sizzle.matches( String selector, Array<DOMElement> elements )`
 
-__returns__(Array): Elements in the set that match the given selector
+__returns__(Array): Elements in the array that match the given selector
 
 _Parameters_
 
@@ -150,8 +149,8 @@ A method for finding some elements on a page. The specified function will be cal
 In order to add a new filtering statement:
 
 * A regular expression must be added to the `match` object.
-* A function may be optionally passed to `preFilter`.
-* A function to `filter` must be defined.
+* A function must be added to the `filter` object.
+* A function may optionally be added to the `preFilter` object.
 
 #### `Sizzle.selectors.preFilter.NAME = function( match ) {}`
 
@@ -161,7 +160,7 @@ An optional pre-filter function which allows filtering of the matched array agai
 
 __Note:__ `match[0]` will be deleted prior to being passed to a filter, and must not be used.
 
-The arguments for a filter method are the element and the captures from the regex corresponding to this filter (indicated above by what is in the match, starting at index 1). The return result must be boolean; true if the element matches the selector, false if not.
+The arguments for a filter method are the element and the captures from the regex corresponding to this filter (indicated above by what is in the match, starting at index 1). The return result must be boolean: true if the element matches the selector, false if not.
 
 ### <a name="attributes" class="anchor" href="#attributes"><span class="mini-icon mini-icon-link"></span></a> Attributes
 
@@ -173,7 +172,7 @@ Handle an attribute which requires specialized processing (such as `href`, which
 
 #### `Sizzle.selectors.pseudos.NAME = function( elem ) {}`
 
-_The most common extension to a selector engine_: adding a new pseudo. The return result from this function must be boolean; true if the element matches the selector, false if not.
+_The most common extension to a selector engine_: adding a new pseudo. The return result from this function must be boolean: true if the element matches the selector, false if not.
 
 For example, this is a simple pseudo:
 
@@ -294,7 +293,7 @@ __selector__: A CSS selector
 
 # Thanks
 
-Special thanks goes out to the following. Without their contributions to the open source community, Sizzle would not be where it is today.
+Special thanks goes out to the following. Without their contributions to the open source community, Sizzle would not be what it is today.
 
 * Diego Perini and [NWMatcher](http://javascript.nwbox.com/NWMatcher/).
 * The creators of the [Slick selector engine](http://mootools.net/docs/core/Slick/Slick) used in mootools.
