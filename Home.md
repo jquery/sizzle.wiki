@@ -44,10 +44,8 @@ __Note__: These CSS3 pseudo-selectors were unsupported prior to version 1.9:
 
 #### Changes
 
-__Note__: Some browsers lack support for complex selectors.
-
-* Complex selectors in `:not()`; e.g. `:not(a.b)`, `:not(div > p)`, `:not(div, p)`
-* Nested pseudo-selectors; e.g. `:not(:not(a))`, `:not(:has(div:first-child))`
+* Full selector lists in `:not()`; e.g. `:not(a.b)`, `:not(div > p)`, `:not(div, p)`
+* Nested pseudo-selectors; e.g. `:not(:has(div:first-child))`
 
 #### Additions
 
