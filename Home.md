@@ -176,11 +176,13 @@ Handle an attribute which requires specialized processing (such as `href`, which
 
 _The most common extension to a selector engine_: adding a new pseudo. The return result from this function must be boolean: true if the element matches the selector, false if not.
 
-For example, this is a simple pseudo:
+For example, this defines a simple `:fixed` pseudo:
 
 ```js
-Sizzle.selectors.filters.hidden = function( elem ) {
-    return elem.offsetWidth === 0 || elem.offsetHeight === 0;
+var $test = jQuery( document );
+Sizzle.selectors.pseudos.fixed = function( elem ) {
+    $test[ 0 ] = elem;
+    return $test.css( "position" ) === "fixed";
 };
 ```
 
@@ -192,27 +194,16 @@ __Note__: In jQuery 1.8 and earlier, the API for creating custom pseudos with ar
 
 Now that the parser compiles a single function containing other functions, custom pseudo-selectors with arguments are much cleaner. 
 
-For example, within Sizzle, the implementation for the `:not` pseudo selector is very similar to:
+For example, within Sizzle, the implementation of the `:not( <sub-selector> )` pseudo is very similar to:
 
 ```js
 Sizzle.selectors.pseudos.not =
-    Sizzle.selectors.createPseudo(function( selector /* argument for NOT */ ) {
-        var matcher = Sizzle.compile( selector );
+    Sizzle.selectors.createPseudo(function( subSelector ) {
+        var matcher = Sizzle.compile( subSelector );
         return function( elem ) {
             return !matcher( elem );
         };
     });
-```
-
-In jQuery, this would be equivalent to:
-
-```js
-jQuery.expr[":"].not = jQuery.expr.createPseudo(function( selector ) {
-    var matcher = jQuery.find.compile( selector );
-    return function( elem ) {
-        return !matcher( elem );
-    };
-});
 ```
 
 ##### <a name="back-compat" class="anchor" href="#back-compat"><span class="mini-icon mini-icon-link"></span></a> Backwards-compatible plugins for pseudos with arguments
