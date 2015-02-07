@@ -54,6 +54,15 @@ __Note__: These CSS3 pseudo-selectors were unsupported prior to version 1.9:
 * `:contains(TEXT)`: Find elements with textContent containing the word 'TEXT'. Case-sensitive.
 * `:header`: Find header elements (h1, h2, h3, h4, h5, h6).
 * `:parent`: Find elements with at least one child node (either text or an element).
+* `:selected`: Find (option) elements that are currently selected
+
+#### Form Selector Additions
+
+__Note__: In this context, `input`, `button`, `select`, and `textarea` are all considered to be input elements.
+
+* `:input`: Find input elements
+* `:button`: Find input elements that are `button`s or have type "button"
+* `:checkbox`, `:file`, `:image`, `:password`, `:radio`, `:reset`, `:submit`, `:text`: Find input elements with the specified type
 
 #### Positional Selector Additions
 
@@ -65,13 +74,6 @@ __Note__: Positional indexes begin at zero.
 * `:even`/`:odd`: Find even/odd-numbered elements
 * `:eq`/`:nth`: Find the nth element; e.g. `:eq(5)` finds the 6th element
 * `:lt`/`:gt`: Find elements at positions above/below the specified position
-
-#### Form Selector Additions
-
-__Note__: In this context, `input`, `button`, `select`, and `textarea` are all considered to be input elements.
-
-* `:input`: Find input elements
-* `:text`, `:checkbox`, `:file`, `:password`, `:submit`, `:image`, `:reset`, `:button`: Find input elements with the specified input type
 
 ***
 
