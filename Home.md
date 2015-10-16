@@ -8,16 +8,18 @@
 
 __Note__: Browser support may differ between standalone Sizzle and libraries that include Sizzle. Please report issues on [Sizzle's issue tracker](https://github.com/jquery/sizzle/issues), rather than the trackers for disparate libraries.
 
-Sizzle supports:
-
-* IE 6+
-* FF 3.6+
+## <a name="desktop" class="anchor" href="#desktop"><span class="mini-icon mini-icon-link"></span></a> Desktop
 * Chrome 14+
-* Safari 4.0+
+* Edge 12+
+* Firefox 3.6+
+* Internet Explorer 6+
 * Opera 11.6+
+* Safari 4.0+
 * Yandex.Browser 14.5+
+
+## <a name="mobile" class="anchor" href="#mobile"><span class="mini-icon mini-icon-link"></span></a> Mobile
+* Android 2.3+
 * iOS 5.1+
-* Android 2.3, 4.0+
 
 To report a bug in any of these browsers, please [add an issue](https://github.com/jquery/sizzle/issues) with a test case from [jsfiddle](http://jsfiddle.net) or [jsbin](http://jsbin.com).
 
