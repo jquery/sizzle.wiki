@@ -228,7 +228,7 @@ function icontains( elem, text ) {
     ).toLowerCase().indexOf( (text || "").toLowerCase() ) > -1;
 }
 
-$.expr[':'].icontains = $.expr.createPseudo ?
+$.expr.pseudos.icontains = $.expr.createPseudo ?
     $.expr.createPseudo(function( text ) {
         return function( elem ) {
             return icontains( elem, text );
