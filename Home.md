@@ -15,7 +15,6 @@ __Note__: Browser support may differ between standalone Sizzle and libraries tha
 * Internet Explorer 6+
 * Opera 11.6+
 * Safari 4.0+
-* Yandex.Browser 14.5+
 
 ## <a name="mobile" class="anchor" href="#mobile"><span class="mini-icon mini-icon-link"></span></a> Mobile
 * Android 2.3+
