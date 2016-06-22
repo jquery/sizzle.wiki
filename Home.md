@@ -12,9 +12,11 @@ __Note__: Browser support may differ between standalone Sizzle and libraries tha
 * Chrome 14+
 * Edge 12+
 * Firefox 3.6+
-* Internet Explorer 6+
+* Internet Explorer 7+<sup>*</sup>
 * Opera 11.6+
 * Safari 4.0+
+
+<sup>*</sup> Workarounds for Internet Explorer 6 are still in the code but the browser is no longer actively tested.
 
 ## <a name="mobile" class="anchor" href="#mobile"><span class="mini-icon mini-icon-link"></span></a> Mobile
 * Android 2.3+
