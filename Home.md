@@ -9,7 +9,7 @@
 __Note__: Browser support may differ between standalone Sizzle and libraries that include Sizzle. Please report issues on [Sizzle's issue tracker](https://github.com/jquery/sizzle/issues), rather than the trackers for disparate libraries.
 
 ## <a name="desktop" class="anchor" href="#desktop"><span class="mini-icon mini-icon-link"></span></a> Desktop
-* Chrome 14+
+* Chrome 16+
 * Edge 12+
 * Firefox 3.6+
 * Internet Explorer 7+<sup>1</sup>
