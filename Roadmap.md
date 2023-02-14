@@ -1,3 +1,7 @@
+## Status
+
+Note: Sizzle is getting archived soon and no new development is planned. The roadmap below is obsolete.
+
 ### Future Release
 
 - Add Selectors Level 4 selectors *([#237](https://github.com/jquery/sizzle/issues/237))*
@@ -7,4 +11,3 @@
 
 ### Coming to v3.0.0
 - Align browser support with jQuery compat and remove all legacy code *([294](https://github.com/jquery/sizzle/issues/294))*
-- Support ShadowRoot nodes *([296](https://github.com/jquery/sizzle/issues/296))*
