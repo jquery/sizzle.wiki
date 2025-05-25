@@ -84,7 +84,7 @@ The Sizzle API consists of 3 parts:
 
 * The __[Public API](#public-api)__, which users interact with.
 * The __[Extension API](#extension-api)__, for modifications to the selector engine.
-* The __[Internal API](#extension-api)__, used internally by Sizzle.
+* The __[Internal API](#internal-api)__, used internally by Sizzle.
 
 ## <a name="public-api" class="anchor" href="#public-api"><span class="mini-icon mini-icon-link"></span></a> Public API
 
